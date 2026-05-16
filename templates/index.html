@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+{% block title %}Time Series Analysis 2026 | Capstone Dashboard{% endblock %}
+{% block content %}
+<section class="hero section reveal">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <div class="eyebrow">Capstone Project Dashboard</div>
+      <h1>Time Series Analysis 2026</h1>
+      <p class="hero__lead">A polished fintech-style analytics dashboard for portfolio allocation, forecasting, volatility analysis, and evaluation across five key stocks.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#allocation">View Analytics</a>
+        <a class="btn btn--ghost" href="#evaluation">See Evaluation</a>
+      </div>
+      <div class="hero__mini-stats">
+        <span>Responsive</span>
+        <span>Interactive</span>
+        <span>Investor-grade UI</span>
+      </div>
+    </div>
+
+    <div class="hero__panel glass-card">
+      <img src="{{ url_for('static', filename='images/brand-mark.svg') }}" alt="Dashboard illustration" class="hero__graphic">
+      <div class="hero__panel-grid">
+        <div>
+          <p>Market Focus</p>
+          <strong>Stocks & Forecasts</strong>
+        </div>
+        <div>
+          <p>Theme</p>
+          <strong>Dark / Light</strong>
+        </div>
+        <div>
+          <p>Framework</p>
+          <strong>Flask + Jinja</strong>
+        </div>
+        <div>
+          <p>Charts</p>
+          <strong>Chart.js + Plotly</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="container">
+    <div class="section__header reveal">
+      <div>
+        <span class="section__label">Overview</span>
+        <h2>Portfolio snapshot</h2>
+      </div>
+      <p>Key performance indicators generated dynamically from the portfolio allocation dataset.</p>
+    </div>
+
+    <div class="stats-grid">
+      <article class="stat-card reveal">
+        <span>Total Portfolio Value</span>
+        <strong>₹{{ '{:,.0f}'.format(dashboard.summary.total_portfolio_value) }}</strong>
+        <small>Weighted across all included stocks</small>
+      </article>
+      <article class="stat-card reveal">
+        <span>Number of Stocks</span>
+        <strong>{{ dashboard.summary.number_of_stocks }}</strong>
+        <small>Focused capstone watchlist</small>
+      </article>
+      <article class="stat-card reveal">
+        <span>Forecast Accuracy</span>
+        <strong>{{ dashboard.summary.forecast_accuracy }}%</strong>
+        <small>Average accuracy across models</small>
+      </article>
+      <article class="stat-card reveal">
+        <span>Volatility Score</span>
+        <strong>{{ dashboard.summary.volatility_score }}%</strong>
+        <small>Aggregate risk indicator</small>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="allocation">
+  <div class="container two-col">
+    <div class="card reveal">
+      <div class="card__head">
+        <h2>Portfolio Allocation</h2>
+        <p>Dynamic weight distribution for the five-stocks portfolio.</p>
+      </div>
+      <div class="chart-wrap"><canvas id="allocationChart"></canvas></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card__head">
+        <h2>Sector Diversification</h2>
+        <p>Allocation by sector for a balanced capital market exposure.</p>
+      </div>
+      <div class="chart-wrap"><canvas id="sectorChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container three-col">
+    <div class="card reveal">
+      <div class="card__head">
+        <h2>Correlation Heatmap</h2>
+        <p>Relationship strength between the selected stocks.</p>
+      </div>
+      <div id="heatmapChart" class="heatmap"></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card__head">
+        <h2>Volatility Analysis</h2>
+        <p>Relative risk profile across the portfolio.</p>
+      </div>
+      <div class="chart-wrap"><canvas id="volatilityChart"></canvas></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card__head">
+        <h2>Market Comparison</h2>
+        <p>Portfolio trend against the benchmark market index.</p>
+      </div>
+      <div class="chart-wrap"><canvas id="marketChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="forecast">
+  <div class="container card reveal">
+    <div class="card__head">
+      <h2>Forecast Graphs</h2>
+      <p>Actual vs predicted price movement for the capstone study.</p>
+    </div>
+    <div class="chart-wrap chart-wrap--large"><canvas id="forecastChart"></canvas></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-two">
+    <div class="card reveal">
+      <div class="card__head">
+        <h2>Stock Comparison</h2>
+        <p>Allocation, returns, and risk summary for each stock.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Stock</th>
+              <th>Sector</th>
+              <th>Weight</th>
+              <th>Predicted</th>
+              <th>Actual</th>
+              <th>Volatility</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in dashboard.stock_comparison_rows %}
+            <tr>
+              <td>
+                <strong>{{ row.name }}</strong><br>
+                <span>{{ row.symbol }}</span>
+              </td>
+              <td>{{ row.sector }}</td>
+              <td>{{ row.weight_percent }}%</td>
+              <td>{{ row.predicted_return }}%</td>
+              <td>{{ row.actual_return }}%</td>
+              <td>{{ row.volatility }}%</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card reveal" id="evaluation">
+      <div class="card__head">
+        <h2>RMSE & MAPE Evaluation</h2>
+        <p>Forecast quality metrics used to validate the time-series model.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="dashboard-table dashboard-table--compact">
+          <thead>
+            <tr>
+              <th>Stock</th>
+              <th>RMSE</th>
+              <th>MAPE</th>
+              <th>Directional Accuracy</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in dashboard.evaluation_rows %}
+            <tr>
+              <td>{{ row.stock }}</td>
+              <td>{{ row.rmse }}</td>
+              <td>{{ row.mape }}%</td>
+              <td>{{ row.directional_accuracy }}%</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container card reveal">
+    <div class="card__head">
+      <h2>Sector Diversification Details</h2>
+      <p>Breakdown of capital allocation across sectors.</p>
+    </div>
+    <div class="sector-grid">
+      {% for row in dashboard.sector_rows %}
+      <div class="sector-item">
+        <span>{{ row.sector }}</span>
+        <strong>₹{{ '{:,.0f}'.format(row.allocation) }}</strong>
+        <small>{{ row.share }}% of portfolio</small>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container card reveal">
+    <div class="card__head">
+      <h2>Prediction vs Actual Market Comparison</h2>
+      <p>Portfolio trend over time relative to the broader market benchmark.</p>
+    </div>
+    <div class="chart-wrap chart-wrap--large"><canvas id="comparisonChart"></canvas></div>
+  </div>
+</section>
+
+<section class="section" id="conclusion">
+  <div class="container conclusion reveal">
+    <div class="card conclusion__card">
+      <div class="card__head">
+        <h2>Final Conclusion</h2>
+        <p>The dashboard presents a professional, investor-friendly view of the capstone analysis.</p>
+      </div>
+      <ul class="conclusion__list">
+        {% for point in dashboard.conclusion_points %}
+        <li>{{ point }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.dashboardData = {{ chart_data_json | safe }};
+</script>
+{% endblock %}

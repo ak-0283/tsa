@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Time Series Analysis 2026 Capstone Project dashboard with portfolio analytics, forecasts, and evaluation metrics.">
+  <meta name="keywords" content="time series analysis, stock dashboard, portfolio analytics, Flask, Chart.js, finance dashboard">
+  <meta name="author" content="Time Series Analysis 2026">
+  <title>{% block title %}Time Series Analysis 2026{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.34.0/plotly.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+  <div class="loader" id="pageLoader">
+    <div class="loader-ring"></div>
+    <p>Loading dashboard...</p>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a class="brand" href="#top" aria-label="Time Series Analysis 2026 Home">
+        <img src="{{ url_for('static', filename='images/brand-mark.svg') }}" alt="Brand mark" class="brand__logo">
+        <span>TSA 2026</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="navMenu">
+        <a href="#overview">Overview</a>
+        <a href="#allocation">Allocation</a>
+        <a href="#forecast">Forecasts</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#conclusion">Conclusion</a>
+        <div class="nav-mobile-actions">
+          <button class="theme-toggle theme-toggle--mobile" id="mobileThemeToggle" type="button" aria-label="Toggle theme">
+            <span class="theme-toggle__icon">☾</span>
+            <span class="theme-toggle__text">Dark</span>
+          </button>
+          <a class="btn btn--primary export-btn" href="{{ url_for('export_portfolio') }}">Export Portfolio</a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-toggle__icon">☾</span>
+          <span class="theme-toggle__text">Dark</span>
+        </button>
+        <a class="btn btn--primary export-btn" href="{{ url_for('export_portfolio') }}">Export Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <h3>Time Series Analysis 2026</h3>
+        <p>Professional financial analytics dashboard for capstone presentation and portfolio showcase.</p>
+        <p class="footer__copyright">© 2026 Time Series Analysis 2026. All rights reserved.</p>
+      </div>
+      <p class="footer__meta">Built with Flask, Chart.js, Plotly.js, HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTopBtn" type="button" aria-label="Scroll to top">
+    <span>↑</span>
+  </button>
+</body>
+</html>
