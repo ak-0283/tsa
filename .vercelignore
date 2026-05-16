@@ -1,10 +1,6 @@
 .git
 .gitignore
 README.md
-DEPLOYMENT.md
-DEPLOYMENT_CHECKLIST.md
-VERCEL_NETLIFY_SETUP.md
-netlify.toml
 __pycache__
 *.pyc
 .env

@@ -9,7 +9,12 @@ from typing import Any
 BASE_DIR = Path(__file__).resolve().parent
 CSV_PATH = BASE_DIR / "portfolio_allocation.csv"
 
-app = Flask(__name__, template_folder=str(BASE_DIR / "templates"), static_folder=str(BASE_DIR / "public"))
+app = Flask(
+    __name__,
+    template_folder=str(BASE_DIR / "templates"),
+    static_folder=str(BASE_DIR / "public"),
+    static_url_path="",
+)
 
 BASE_PORTFOLIO_VALUE = 1_000_000
 
